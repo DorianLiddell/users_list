@@ -1,0 +1,39 @@
+<div class="container">
+  <div class="search-container">
+    <input
+      type="text"
+      placeholder="Поиск по имени"
+      [value]="searchTerm"
+      (input)="onSearchInput($event)"
+      pattern="[A-Za-zА-Яа-я\s]*"
+    />
+    <div *ngIf="showWarning" class="warning-message">
+      Можно вводить только буквы!
+    </div>
+  </div>
+
+  <select [(ngModel)]="filterStatus">
+    <option value="all">Все</option>
+    <option value="active">Только активные</option>
+    <option value="inactive">Только неактивные</option>
+  </select>
+
+  <ul>
+    <li
+      *ngFor="let user of filteredUsers"
+      (click)="selectUser(user)"
+      [class.active-user]="user.active"
+      [class.inactive-user]="!user.active"
+    >
+      {{ user.name }}
+    </li>
+  </ul>
+
+  <div *ngIf="selectedEmail" class="email-block">
+    <strong>Email:</strong> {{ selectedEmail }}
+  </div>
+</div>
+
+
+
+
